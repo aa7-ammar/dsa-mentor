@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ *  THEME TOKENS  (HSL channels so Tailwind opacity utilities work)
+ *  Identity v2 — "Practice Intelligence", inspired by fourmula.ai:
+ *  a true-black editorial canvas, one electric-orange accent, white-pill CTAs,
+ *  oversized grotesk display type. Severity scale (danger/warn/success) still
+ *  encodes weakness vs. mastery in color.
+ * ========================================================================== */
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 7%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 7%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 42%;
+  --border: 0 0% 90%;
+  --input: 0 0% 96%;
+  --accent: 18 100% 50%;
+  --accent-foreground: 0 0% 100%;
+  --ring: 18 100% 50%;
+
+  --danger: 0 78% 54%;
+  --warn: 33 92% 48%;
+  --success: 150 68% 38%;
+  --blue: 212 90% 50%;
+}
+
+.dark {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 7%;
+  --card-foreground: 0 0% 98%;
+  --muted: 0 0% 11%;
+  --muted-foreground: 0 0% 62%;
+  --border: 0 0% 15%;
+  --input: 0 0% 12%;
+  --accent: 19 100% 52%;
+  --accent-foreground: 0 0% 100%;
+  --ring: 19 100% 52%;
+
+  --danger: 0 84% 64%;
+  --warn: 38 95% 58%;
+  --success: 150 65% 50%;
+  --blue: 210 92% 62%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer utilities {
+  /* Tight editorial display helper */
+  .display {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+  .balance {
+    text-wrap: balance;
+  }
+  .bg-grid {
+    background-image: radial-gradient(
+      hsl(var(--border) / 0.6) 1px,
+      transparent 1px
+    );
+    background-size: 26px 26px;
+  }
+  .bg-grid-fade {
+    -webkit-mask-image: radial-gradient(
+      ellipse 60% 55% at 50% 0%,
+      black 35%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(
+      ellipse 60% 55% at 50% 0%,
+      black 35%,
+      transparent 78%
+    );
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+  }
+  .accent-text {
+    color: hsl(var(--accent));
+  }
+  .glass {
+    background: hsl(var(--background) / 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .pause-hover:hover {
+    animation-play-state: paused;
+  }
+  /* shimmer skeleton */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: hsl(var(--muted));
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--foreground) / 0.06),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
