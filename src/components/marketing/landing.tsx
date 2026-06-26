@@ -400,7 +400,7 @@ export function Landing({ authed = false }: { authed?: boolean }) {
           <p className="font-mono text-xs">Built by Ammar Ali · {new Date().getFullYear()}</p>
           {/* TODO: point this at your repo */}
           <a
-            href="https://github.com/your-username/dsa-mentor"
+            href="https://github.com/aa7-ammar/dsa-mentor"
             target="_blank"
             rel="noreferrer"
             className="font-mono text-xs transition-colors hover:text-foreground"
